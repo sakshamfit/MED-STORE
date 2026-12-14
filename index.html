@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nibbo! — Protein Snap Shop</title>
+<title>SHIVA MEDICAL STORE — Medicine Shop</title>
 <meta name="theme-color" id="themeMeta" content="#f7bdcb">
 <link rel="icon" id="favicon" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,6 @@
   --ink: #3a1e1e;
   --cream: #fff8f3;
   --pink: #d55575;
-  --sheet: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152100_5e900094-34c0-4c7e-9c0e-f1f97da7fdde.png&w=1600&q=85");
 }
 @media (min-width: 600px) and (orientation: portrait) {
   :root { --t: min(17vw, 9svh); --pic: min(70vw, 44svh); }
@@ -54,20 +53,20 @@ button { font: inherit; color: inherit; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---------- foil packs (cropped from one sheet) ---------- */
+/* ---------- medicine packs ---------- */
 .foil {
   display: block;
-  aspect-ratio: 720 / 1790;
-  background-image: var(--sheet);
+  aspect-ratio: 864 / 1821;
   background-repeat: no-repeat;
-  background-size: 533.33% auto;
-  background-position-y: 50.27%;
+  background-size: contain;
+  background-position: center center;
+  mix-blend-mode: multiply;
 }
-.foil.f0 { background-position-x: 2.388%; }
-.foil.f1 { background-position-x: 26.346%; }
-.foil.f2 { background-position-x: 50.112%; }
-.foil.f3 { background-position-x: 73.814%; }
-.foil.f4 { background-position-x: 97.708%; }
+.foil.f0 { background-image: url("assets/pack-0.webp"); }
+.foil.f1 { background-image: url("assets/pack-1.webp"); aspect-ratio: 1024 / 1536; }
+.foil.f2 { background-image: url("assets/pack-2.webp"); }
+.foil.f3 { background-image: url("assets/pack-3.webp"); aspect-ratio: 887 / 1774; }
+.foil.f4 { background-image: url("assets/pack-4.webp"); }
 
 /* ---------- frame & header ---------- */
 .frame { position: relative; flex: 0 0 auto; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); overflow: hidden; }
@@ -79,10 +78,12 @@ button { font: inherit; color: inherit; }
 .logo {
   justify-self: start; background: none; border: none; cursor: pointer; padding: 0;
   font-family: 'Titan One', sans-serif; color: var(--ink);
-  font-size: clamp(40px, calc(62 * var(--u)), 70px); line-height: 1;
+  display: flex; flex-direction: column; align-items: flex-start; line-height: .95;
   transform: rotate(-8deg) skewX(-10deg);
   transition: transform .24s cubic-bezier(.34,1.3,.64,1);
 }
+.logo-main { font-size: clamp(40px, calc(62 * var(--u)), 70px); line-height: 1; }
+.logo-sub { font-size: clamp(9px, calc(13 * var(--u)), 15px); letter-spacing: .34em; margin-top: 5px; }
 .logo:hover { transform: rotate(-12deg) skewX(-10deg) scale(1.04); }
 .main-nav { display: flex; gap: calc(50 * var(--u)); }
 .nav-item {
@@ -140,7 +141,7 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(closest-side, rgba(213,85,117,.45), rgba(213,85,117,0));
   mix-blend-mode: multiply; border-radius: 50%;
 }
-.burst-img { width: 100%; height: 100%; display: block; }
+.burst-img { width: 100%; height: 100%; display: block; mix-blend-mode: multiply; }
 .burst-pieces { position: absolute; inset: 0; }
 .burst-bar { position: absolute; inset: 0; width: 100%; height: 100%; }
 .piece { position: absolute; }
@@ -328,7 +329,7 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 .carton-tray { display: flex; flex-direction: column; }
 .carton-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .carton-row + .carton-row { margin-top: -12%; }
-.slot { position: relative; aspect-ratio: 5 / 8; border: none; background: none; cursor: pointer;
+.slot { position: relative; aspect-ratio: 2 / 3; border: none; background: none; cursor: pointer;
   display: flex; align-items: flex-end; justify-content: center; padding: 0; }
 .slot-pack { height: 100%; transform: rotate(var(--tip, 0deg)); }
 .slot.empty { border: 2px dashed rgba(58,30,30,.4); border-radius: 12px; align-items: center; }
@@ -449,7 +450,8 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
   body { display: block; overflow: auto; }
   .frame { width: auto; height: auto; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding-bottom: 28px; }
   .site-head { position: static; width: 100%; height: auto; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { font-size: clamp(34px, 9vw, 56px); }
+  .logo-main { font-size: clamp(30px, 8vw, 56px); }
+  .logo-sub { font-size: clamp(7px, 2.3vw, 10px); letter-spacing: .16em; margin-top: 4px; }
   .main-nav { display: none; }
   .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; background: none;
     border: 2px solid var(--ink); border-radius: 50%; cursor: pointer; color: var(--ink); }
@@ -502,9 +504,9 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 
 <div class="frame" id="frame">
   <header class="site-head">
-    <button class="logo" type="button" data-act="logo" aria-label="Nibbo! home">Nibbo!</button>
+    <button class="logo" type="button" data-act="logo" aria-label="Shiva Medical Store home"><span class="logo-main">SHIVA</span><span class="logo-sub">MEDICAL STORE</span></button>
     <nav class="main-nav" aria-label="Main">
-      <button class="nav-item active" type="button" data-act="nav-flavours">Flavours<svg class="wave" viewBox="0 0 72 9" aria-hidden="true"><path d="M1 4.5 Q7 .5 13 4.5 T25 4.5 T37 4.5 T49 4.5 T61 4.5 T71 4.5" fill="none" stroke="#3a1e1e" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+      <button class="nav-item active" type="button" data-act="nav-flavours">Medicines<svg class="wave" viewBox="0 0 72 9" aria-hidden="true"><path d="M1 4.5 Q7 .5 13 4.5 T25 4.5 T37 4.5 T49 4.5 T61 4.5 T71 4.5" fill="none" stroke="#3a1e1e" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       <button class="nav-item" type="button" data-act="nav-story">Our story</button>
       <button class="nav-item" type="button" data-act="nav-delivery">Delivery</button>
     </nav>
@@ -518,13 +520,13 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 
   <p class="eyebrow">
     <svg class="ic eyebrow-ic" id="eyebrowIc" aria-hidden="true"><use href="#i-burst"/></svg>
-    <span>Protein bar</span>
+    <span>Medicine</span>
     <span class="rule" aria-hidden="true"></span>
     <span class="index" id="index">01 / 05</span>
   </p>
 
   <div class="name-holder" id="nameHolder">
-    <h1 class="flavour-name"><span class="l1" id="nameL1">Strawberry</span><span class="l2" id="nameL2">Cocoa</span></h1>
+    <h1 class="flavour-name"><span class="l1" id="nameL1">Vitamin</span><span class="l2" id="nameL2">C</span></h1>
   </div>
 
   <div class="stage" id="stage">
@@ -533,18 +535,18 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 
   <section class="buy">
     <p class="desc" id="desc"></p>
-    <button class="ing-link" type="button" data-act="ing-link">Ingredients &amp; allergens <svg class="ic plus-ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    <button class="ing-link" type="button" data-act="ing-link">Composition &amp; warnings <svg class="ic plus-ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
     <div class="tools" id="tools"></div>
     <p class="grow-note" id="growNote" hidden></p>
   </section>
 
   <div class="lineup" id="lineup">
-    <button class="arrow-btn" type="button" data-act="prev" aria-label="Previous flavour"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
-    <button class="arrow-btn" type="button" data-act="next" aria-label="Next flavour"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button class="arrow-btn" type="button" data-act="prev" aria-label="Previous medicine"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+    <button class="arrow-btn" type="button" data-act="next" aria-label="Next medicine"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </div>
 </div>
 
-<dialog id="drawer" aria-label="Nibbo! shop drawer">
+<dialog id="drawer" aria-label="Shiva Medical Store drawer">
   <div class="drawer-inner">
     <div class="drawer-head">
       <button class="circle-btn back-btn" type="button" id="backBtn" data-act="back" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
@@ -570,36 +572,36 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 'use strict';
 /* ================= data ================= */
 const FLAVOURS = [
-  { name: 'Strawberry Cocoa', lines: ['Strawberry', 'Cocoa'], price: 295, coat: 'Pink yoghurt coat', bg: '#f7bdcb',
-    desc: 'Freeze-dried strawberries folded into a cocoa-nib bar with a pink yoghurt coat. 20g plant protein.',
-    ing: 'Cocoa-nib protein blend (pea protein, cocoa butter, cocoa nibs), freeze-dried strawberries (12%), pink yoghurt coating (sugar, cocoa butter, skimmed milk powder, natural flavour), dates, rice syrup, sea salt.',
-    has: ['milk', 'soya'], may: ['peanuts', 'tree nuts'],
-    alt: 'Strawberry Cocoa protein bar snapped in two with a pink yoghurt coat, strawberry sauce stretching between the pieces, freeze-dried strawberries and cocoa nibs flying around it.',
-    img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152057_d873c6c0-3b67-489b-841c-9c889f0cfb91.png&w=1400&q=85' },
-  { name: 'Toasted Almond', lines: ['Toasted', 'Almond'], price: 295, coat: 'Milk chocolate coat', bg: '#e8c2a6',
-    desc: 'Slow-roasted almonds and a ribbon of almond butter in a crisp cocoa bar, dipped in milk chocolate. 20g protein.',
-    ing: 'Roasted almonds (18%), almond butter, pea protein, milk chocolate coating (sugar, cocoa butter, skimmed milk powder, cocoa mass), dates, rice syrup, cocoa powder, sea salt.',
-    has: ['almonds', 'milk', 'soya'], may: ['peanuts'],
-    alt: 'Toasted Almond protein bar snapped in two with a milk chocolate coat, almond butter stretching between the pieces, roasted almonds flying around it.',
-    img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152218_b38d3ab7-7a66-49e6-a39b-1b8f3e3576ac.png&w=1400&q=85' },
-  { name: 'Blueberry Oat', lines: ['Blueberry', 'Oat'], price: 275, coat: 'Blueberry yoghurt coat', bg: '#d9b8e8',
-    desc: 'Toasted oats and whole blueberries pressed into a soft-baked bar under a lilac yoghurt coat. 18g protein.',
-    ing: 'Toasted oats (16%), whole blueberries (10%), pea protein, lilac yoghurt coating (sugar, cocoa butter, skimmed milk powder, natural flavour), dates, rice syrup, cinnamon, sea salt.',
-    has: ['oats', 'milk'], may: ['soya', 'tree nuts'],
-    alt: 'Blueberry Oat protein bar snapped in two with a lilac yoghurt coat, oat crumble stretching between the pieces, whole blueberries and oat flakes flying around it.',
-    img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152220_3a7d4a0b-943e-48dc-8494-1dcbef33688e.png&w=1400&q=85' },
-  { name: 'Honey Vanilla', lines: ['Honey', 'Vanilla'], price: 295, coat: 'White chocolate coat', bg: '#f6d38a',
-    desc: 'A soft vanilla nougat centre with wildflower honey, dipped in a golden white-chocolate coat. 20g protein.',
-    ing: 'Vanilla nougat centre (pea protein, rice syrup, vanilla extract), wildflower honey (8%), white chocolate coating (sugar, cocoa butter, skimmed milk powder), dates, sea salt.',
-    has: ['milk', 'soya', 'egg'], may: ['tree nuts', 'peanuts'],
-    alt: 'Honey Vanilla protein bar snapped in two with a golden white chocolate coat, honey stretching between the pieces, honeycomb and vanilla pods flying around it.',
-    img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152222_9193f8ad-c6e4-4ba0-9edd-40396148bdfd.png&w=1400&q=85' },
-  { name: 'Cookie Dough', lines: ['Cookie', 'Dough'], price: 325, coat: 'Dark cocoa coat', bg: '#b8ccf0', soldOut: true, altId: 1,
-    desc: 'Chunky cookie dough and dark chocolate chips in a dark cocoa coat, with a swirl of vanilla cream. 20g protein.',
-    ing: 'Cookie dough pieces (wheat flour, butter, sugar, dark chocolate chips), pea protein, dark cocoa coating (cocoa mass, sugar, cocoa butter), vanilla cream swirl (sugar, cocoa butter, vanilla), dates, rice syrup, sea salt.',
-    has: ['gluten', 'milk', 'soya'], may: ['tree nuts', 'peanuts'],
-    alt: 'Cookie Dough protein bar snapped in two with a dark cocoa coat, vanilla cream stretching between the pieces, cookie chunks and chocolate chips flying around it.',
-    img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152224_b85ee631-9a6f-447e-b93a-42fee6e8cd77.png&w=1400&q=85' }
+  { name: 'Vitamin C', lines: ['Vitamin', 'C'], price: 295, form: 'Effervescent tablets', pack: '20 tablets', bg: '#f7bdcb',
+    desc: 'Orange-flavour effervescent vitamin C tablets with zinc. A 20-tablet tube; read the pack for directions.',
+    ing: 'Example ingredients: vitamin C, zinc, citric acid, sodium bicarbonate, sorbitol and orange flavour. Check the pack for the exact formulation.',
+    has: [], may: [],
+    alt: 'Orange effervescent vitamin C tube bursting open with orange and white tablets and bubbles flying around it.',
+    img: 'assets/burst-0.webp' },
+  { name: 'Omega 3', lines: ['Omega', '3'], price: 295, form: 'Fish oil capsules', pack: '60 capsules', bg: '#e8c2a6',
+    desc: 'Fish-oil softgel capsules containing omega-3 fatty acids. A 60-capsule bottle; check the label for directions.',
+    ing: 'Example ingredients: fish oil, gelatin, glycerol, purified water and vitamin E. Check the pack for the exact formulation.',
+    has: ['fish'], may: [],
+    alt: 'Amber supplement bottle tipped over with golden softgel capsules spilling and flying around it.',
+    img: 'assets/burst-1.webp' },
+  { name: 'Cough Syrup', lines: ['Cough', 'Syrup'], price: 275, form: 'Syrup 250 ml', pack: '250 ml bottle', bg: '#d9b8e8',
+    desc: 'Honey and lemon cough syrup in a 250 ml bottle. Check the label for age guidance and directions; ask a pharmacist if unsure.',
+    ing: 'Example ingredients: honey, glycerol, lemon, thyme extract, preservative and purified water. Check the pack for the exact formulation.',
+    has: [], may: [],
+    alt: 'Lilac cough syrup bottle with a honey dipper dripping golden syrup, lemon slices and lilac flowers around it.',
+    img: 'assets/burst-2.webp' },
+  { name: 'Daily Vitamins', lines: ['Daily', 'Vitamins'], price: 295, form: 'Multivitamin tablets', pack: '30 tablets', bg: '#f6d38a',
+    desc: 'Multivitamin tablets in a 30-tablet jar. Check the pack for nutrient content and directions.',
+    ing: 'Example contents: vitamins and minerals, including vitamin C, B-complex and D3, plus tablet excipients. Check the pack for full details.',
+    has: [], may: [],
+    alt: 'Open yellow vitamin jar with colourful round tablets bursting out and flying around it.',
+    img: 'assets/burst-3.webp' },
+  { name: 'Pain Relief', lines: ['Pain', 'Relief'], price: 325, form: 'Film-coated tablets', pack: '24 tablets', bg: '#b8ccf0',
+    desc: 'Ibuprofen tablets in a 24-tablet blister pack. Read the pack and ask a pharmacist whether ibuprofen is suitable for you.',
+    ing: 'Example contents: ibuprofen, a tablet coating and excipients. Check the pack for the exact strength, ingredients and directions.',
+    has: [], may: [],
+    alt: 'Blue and silver blister pack with white round tablets popping out and flying around it.',
+    img: 'assets/burst-4.webp' }
 ];
 const SIZES = [6, 12, 18];
 const WINDOWS = [
@@ -607,8 +609,8 @@ const WINDOWS = [
   { name: 'Evening courier', time: '5 – 8 pm', price: 550 }
 ];
 const RECIPIENTS = [
-  { name: 'Tali Pip', addr: 'The Pantry Loft, 6 Crumble Lane, Larkfield' },
-  { name: 'Nico Ash', addr: 'Studio Nine, 21 Oatmeal Yard, Larkfield' },
+  { name: 'Tali Pip', addr: 'The Pantry Loft, 6 Meadow Lane, Larkfield' },
+  { name: 'Nico Ash', addr: 'Studio Nine, 21 Market Street, Larkfield' },
   { name: 'Uma Bloom', addr: 'Bramble Cottage, 9 Hazel Grove, Larkfield' }
 ];
 const LEANS = [-11, -6, 3, 7, 12];
@@ -646,7 +648,7 @@ function coverSVG(i) {
       '<rect x="118" y="228" width="124" height="60" rx="30" fill="#fff8f3" transform="rotate(-18 180 258)"/>' +
       '<text x="180" y="92" text-anchor="middle" font-family="Anton, sans-serif" font-size="84" fill="#3a1e1e">FOR YOU!</text>' +
       '<path d="M70 112 q14 -8 28 0 t28 0 t28 0 t28 0 t28 0" stroke="#3a1e1e" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-      '<text x="180" y="432" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#3a1e1e">A LITTLE SNACK, A LOT OF LOVE</text></svg>';
+      '<text x="180" y="432" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#3a1e1e">A LITTLE CARE, A LOT OF LOVE</text></svg>';
   }
   if (i === 1) {
     const conf = [[30, 60, -20, '#fff8f3'], [300, 50, 15, '#d55575'], [40, 200, 30, '#f6d38a'], [310, 210, -25, '#fff8f3'],
@@ -659,7 +661,7 @@ function coverSVG(i) {
       '<rect x="110" y="318" width="140" height="56" rx="28" fill="#d55575"/>' +
       '<rect x="172" y="252" width="16" height="68" rx="4" fill="#fff8f3"/>' +
       '<path d="M180 214 q11 15 0 24 q-11 -9 0 -24" fill="#f6d38a" stroke="#d55575" stroke-width="2"/>' +
-      '<text x="180" y="432" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#3a1e1e">MAKE A WISH, TAKE A BITE</text></svg>';
+      '<text x="180" y="432" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#3a1e1e">MAKE A WISH, STAY WELL</text></svg>';
   }
   let stripes = '';
   for (let k = 0; k < 7; k++) {
@@ -668,11 +670,11 @@ function coverSVG(i) {
   }
   return '<svg viewBox="0 0 360 462" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="462" fill="#f6d38a"/>' + stripes +
     '<text x="180" y="72" text-anchor="middle" font-family="Anton, sans-serif" font-size="26" letter-spacing="6" fill="#3a1e1e">A BIG FAT</text>' +
-    '<text x="180" y="122" text-anchor="middle" font-family="Anton, sans-serif" font-size="50" fill="#3a1e1e">CRUNCHY</text>' +
+    '<text x="180" y="122" text-anchor="middle" font-family="Anton, sans-serif" font-size="50" fill="#3a1e1e">GET WELL</text>' +
     '<polygon points="' + starPoints(180, 272, 122, 102, 18) + '" fill="#3a1e1e"/>' +
     '<text x="180" y="264" text-anchor="middle" font-family="Anton, sans-serif" font-size="44" fill="#f6d38a">THANK</text>' +
     '<text x="180" y="310" text-anchor="middle" font-family="Anton, sans-serif" font-size="44" fill="#f6d38a">YOU!</text>' +
-    '<text x="180" y="432" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#3a1e1e">BAKED WITH THANKS</text></svg>';
+    '<text x="180" y="432" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#3a1e1e">WITH LOVE, ALWAYS</text></svg>';
 }
 function stampSVG() {
   return '<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg"><polygon points="' + starPoints(70, 70, 68, 58, 32) + '" fill="#d55575"/>' +
@@ -698,7 +700,7 @@ const box = {
     if (n > empty) {
       const next = SIZES.find(s => s >= this.count() + n);
       if (!next) return false;
-      this.pushUndo('Packed in a ' + next + '-bar box');
+      this.pushUndo('Packed in a ' + next + '-pack box');
       this.resizeTo(next);
     } else {
       this.pushUndo('Added ' + n + ' ' + FLAVOURS[id].name);
@@ -722,7 +724,7 @@ const box = {
     this.slots[i] = null;
     return true;
   },
-  resize(size) { this.pushUndo('Switched to ' + size + ' bars'); this.resizeTo(size); },
+  resize(size) { this.pushUndo('Switched to ' + size + ' packs'); this.resizeTo(size); },
   mix() {
     const emptyIdx = this.slots.map((s, i) => s === null ? i : -1).filter(i => i >= 0);
     if (emptyIdx.length) {
@@ -764,6 +766,10 @@ function allergenSummary() {
   });
   may.forEach(a => { if (has.has(a)) may.delete(a); });
   return { has: [...has], may: [...may] };
+}
+function allergenText(a) {
+  if (!a.has.length && !a.may.length) return 'Check each product pack for allergen and excipient information.';
+  return '<strong>Contains</strong> ' + (a.has.join(', ') || '—') + '. <strong>May contain</strong> ' + (a.may.join(', ') || '—') + '.';
 }
 function deliveryDays() {
   const now = new Date(), out = [];
@@ -834,7 +840,7 @@ function renderTools() {
   }
   const fits = count + qty <= 18;
   if (count >= box.size || !fits) {
-    toolsEl.innerHTML = '<button class="pill-dark" type="button" data-act="swap-open">Full box · Swap a bar <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
+    toolsEl.innerHTML = '<button class="pill-dark" type="button" data-act="swap-open">Full box · Swap a pack <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
     return;
   }
   toolsEl.innerHTML =
@@ -845,7 +851,7 @@ function renderTools() {
     '<button class="pill-dark" type="button" data-act="add">Add to box <span class="price-div" aria-hidden="true"></span> ' + money(f.price * qty) + '</button>';
   if (count + qty > box.size) {
     const next = SIZES.find(s => s >= count + qty);
-    growNote.textContent = 'This moves your mix to a ' + next + '-bar box.';
+    growNote.textContent = 'This moves your mix to a ' + next + '-pack box.';
     growNote.hidden = false;
   }
 }
@@ -938,6 +944,26 @@ async function splitBurst(i) {
     ctx.drawImage(image, 0, 0);
     const data = ctx.getImageData(0, 0, w, h).data;
     const N = w * h;
+    // Remove only near-white pixels connected to the canvas edge; preserve the product and loose pieces.
+    const background = new Uint8Array(N), flood = new Int32Array(N);
+    let floodSize = 0;
+    const markBackground = p => {
+      const q = p * 4;
+      if (!background[p] && data[q + 3] > 40 && data[q] > 240 && data[q + 1] > 240 && data[q + 2] > 240) {
+        background[p] = 1;
+        flood[floodSize++] = p;
+      }
+    };
+    for (let x = 0; x < w; x++) { markBackground(x); markBackground((h - 1) * w + x); }
+    for (let y = 0; y < h; y++) { markBackground(y * w); markBackground(y * w + w - 1); }
+    while (floodSize) {
+      const p = flood[--floodSize], x = p % w, y = (p / w) | 0;
+      if (x > 0) markBackground(p - 1);
+      if (x < w - 1) markBackground(p + 1);
+      if (y > 0) markBackground(p - w);
+      if (y < h - 1) markBackground(p + w);
+    }
+    for (let p = 0; p < N; p++) if (background[p]) data[p * 4 + 3] = 0;
     const labels = new Int32Array(N).fill(-1);
     const comps = [], stackArr = new Int32Array(N);
     for (let y = 0; y < h; y++) {
@@ -1222,7 +1248,7 @@ function flavourRow(i, act, extra) {
   const f = FLAVOURS[i];
   return '<button class="flav-row" type="button" data-act="' + act + '" data-i="' + i + '" ' + (extra || '') + ' aria-pressed="' + (i === current) + '">' +
     '<span class="foil f' + i + ' flav-pack" aria-hidden="true"></span>' +
-    '<span class="flav-meta"><strong>' + f.name + '</strong><span>' + f.coat + '</span></span>' +
+    '<span class="flav-meta"><strong>' + f.name + '</strong><span>' + f.form + '</span></span>' +
     '<span class="flav-price">' + money(f.price) + '</span>' +
     (i === current ? '<svg class="ic check" aria-hidden="true"><use href="#i-check"/></svg>' : '') +
     (f.soldOut ? '<span class="tag">Sold out</span>' : '') + '</button>';
@@ -1240,11 +1266,11 @@ function cartonHTML(mini) {
         : '<span class="slot-plus" aria-hidden="true">+</span>';
       out += mini
         ? '<span class="slot' + (id === null ? ' empty' : '') + '">' + pack + '</span>'
-        : '<button class="slot' + (id === null ? ' empty' : '') + '" type="button" data-act="slot" data-slot="' + slot + '" aria-label="' + (id === null ? 'Empty slot ' + (slot + 1) + ', pick a bar' : 'Slot ' + (slot + 1) + ': ' + FLAVOURS[id].name + ', swap a bar') + '">' + pack + '</button>';
+        : '<button class="slot' + (id === null ? ' empty' : '') + '" type="button" data-act="slot" data-slot="' + slot + '" aria-label="' + (id === null ? 'Empty slot ' + (slot + 1) + ', pick a pack' : 'Slot ' + (slot + 1) + ': ' + FLAVOURS[id].name + ', swap a pack') + '">' + pack + '</button>';
     }
     out += '</div>';
   }
-  out += '</div><div class="carton-lip">✱ KEEP COOL · Nibbo! · PROTEIN BAR ✱</div></div>';
+  out += '</div><div class="carton-lip">✱ KEEP COOL & DRY · SHIVA · MEDICAL STORE ✱</div></div>';
   return out;
 }
 function lineItemsHTML() {
@@ -1256,68 +1282,69 @@ const SHEETS = {
   menu() {
     return { title: 'Menu', body:
       '<div class="menu-list">' +
-      '<button class="menu-row" type="button" data-act="menu-flavours">Flavours <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
+      '<button class="menu-row" type="button" data-act="menu-flavours">Medicines <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
       '<button class="menu-row" type="button" data-act="menu-story">Our story <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
       '<button class="menu-row" type="button" data-act="menu-delivery">Delivery <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
       '<button class="menu-row" type="button" data-act="menu-box">My box <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
       '</div>' };
   },
   flavours() {
-    return { title: 'Flavours', body:
-      '<p class="lead">Real fruit. A crunchy middle. One big snap.</p>' +
+    return { title: 'Medicines', body:
+      '<p class="lead">Everyday medicines. Clear labels. A little care.</p>' +
       '<div class="flav-list">' + FLAVOURS.map((f, i) => flavourRow(i, 'flavour-row')).join('') + '</div>' +
-      '<p class="footnote">Each bar is 45 g. Mix 6, 12 or 18 in one box.</p>' };
+      '<p class="footnote">Choose a 6, 12 or 18-pack medicine box. Sample listings are for preview only; check the product pack and ask a pharmacist if unsure.</p>' };
   },
   story() {
     return { title: 'Our story', body:
-      '<div class="story-card"><span class="story-word">Nibbo!</span>' +
+      '<div class="story-card"><span class="story-word">SHIVA</span>' +
       '<div class="story-packs"><span class="foil f0"></span><span class="foil f1"></span><span class="foil f2"></span></div></div>' +
-      '<div class="story-body"><h3>Two flatmates. One oven.</h3>' +
-      '<p>Ada and Remy met over a burnt tray of oat bars in a Larkfield kitchen, and decided the world needed a better snack. Two years on, they still press every bar by hand on Crumble Lane.</p>' +
-      '<p>Each recipe starts with real fruit and a crunchy middle — freeze-dried strawberries, slow-roasted almonds, whole blueberries — then a proper snap, never a sad bend.</p>' +
-      '<p>We pack your box the same day it is baked, so the snap is still loud when it lands on your doorstep. That is the whole business model.</p>' +
-      '<p class="sig">Ada &amp; Remy</p>' +
-      '<button class="btn-dark" type="button" data-act="meet-flavours">Meet the flavours</button></div>' };
+      '<div class="story-body"><h3>One pharmacist. One counter.</h3>' +
+      '<p>Shiva opened this counter with one shelf, a kettle and a stubborn belief: good medicine should be easy to reach, easy to understand, and always within walking distance.</p>' +
+      '<p>Every medicine pack is presented with clear information and a little care. This local design preview uses sample product details; always read the actual label and ask a pharmacist if unsure.</p>' +
+      '<p>Order by 2 pm and the morning van is at your door. That is the whole promise: the right medicine, at the right time, with a smile.</p>' +
+      '<p class="sig">Shiva</p>' +
+      '<button class="btn-dark" type="button" data-act="meet-flavours">Meet the medicines</button></div>' };
   },
   ingredients(p) {
     const f = FLAVOURS[p.id];
-    return { title: 'Ingredients & allergens', body:
-      '<div class="ing-head"><span class="foil f' + p.id + '" aria-hidden="true"></span><div><h3>' + f.name + '</h3><p>' + f.coat + ' · 45 g</p></div></div>' +
+    return { title: 'Composition & warnings', body:
+      '<div class="ing-head"><span class="foil f' + p.id + '" aria-hidden="true"></span><div><h3>' + f.name + '</h3><p>' + f.form + ' · ' + f.pack + '</p></div></div>' +
       '<p class="ing-text">' + f.ing + '</p>' +
-      '<p class="allergen-line"><strong>Contains</strong> ' + f.has.join(', ') + '. <strong>May contain</strong> ' + f.may.join(', ') + '.</p>' +
-      (f.soldOut ? '<div class="alt-card"><span class="foil f' + f.altId + '" aria-hidden="true"></span><span class="alt-meta"><strong>' + f.name + ' is sold out</strong><span>Try ' + FLAVOURS[f.altId].name + ' instead.</span></span><button class="btn-dark" type="button" data-act="open-soldout" data-id="' + p.id + '">See alternative</button></div>' : '') };
+      '<p class="allergen-line">' + allergenText(f) + '</p>' +
+      '<p class="footnote">Sample information only. Check the current pack and ask a pharmacist if unsure.</p>' +
+      (f.soldOut ? '<div class="alt-card"><span class="foil f' + f.altId + '" aria-hidden="true"></span><span class="alt-meta"><strong>' + f.name + ' is sold out</strong><span>Ask a pharmacist about a suitable alternative.</span></span><button class="btn-dark" type="button" data-act="open-soldout" data-id="' + p.id + '">See options</button></div>' : '') };
   },
   boxIngredients() {
     const a = allergenSummary(), counts = box.counts();
-    const rows = counts.map((n, i) => n > 0 ? '<li><span>' + FLAVOURS[i].name + '</span><span>' + n + ' × 45 g</span></li>' : '').join('');
-    return { title: 'Box ingredients', body:
-      '<p class="allergen-summary"><strong>Contains</strong> ' + (a.has.join(', ') || '—') + '. <strong>May contain</strong> ' + (a.may.join(', ') || '—') + '.</p>' +
-      '<ul class="recipe-list">' + (rows || '<li><span>Your box is empty</span><span>0 × 45 g</span></li>') + '</ul>' };
+    const rows = counts.map((n, i) => n > 0 ? '<li><span>' + FLAVOURS[i].name + '</span><span>' + n + ' × ' + FLAVOURS[i].pack + '</span></li>' : '').join('');
+    return { title: 'Box composition', body:
+      '<p class="allergen-summary">' + allergenText(a) + '</p>' +
+      '<ul class="recipe-list">' + (rows || '<li><span>Your box is empty</span><span>0 medicine packs</span></li>') + '</ul>' };
   },
   box() {
     const counts = box.counts(), count = box.count(), full = count >= box.size;
     const last = box.undoStack[box.undoStack.length - 1];
     const sizes = SIZES.map(s =>
-      '<button class="choice-btn" type="button" data-act="size" data-size="' + s + '" aria-pressed="' + (s === box.size) + '"><strong>' + s + ' bars</strong><span>' + (s / 6) + ' each</span></button>').join('');
+      '<button class="choice-btn" type="button" data-act="size" data-size="' + s + '" aria-pressed="' + (s === box.size) + '"><strong>' + s + ' packs</strong><span>' + (s / 6) + ' each</span></button>').join('');
     const steps = FLAVOURS.map((f, i) => {
-      if (f.soldOut) return '<div class="step-row"><span class="foil f' + i + ' step-pack" aria-hidden="true"></span><span class="step-meta"><strong>' + f.name + '</strong><span>' + f.coat + '</span></span><span class="tag">Sold out</span></div>';
+      if (f.soldOut) return '<div class="step-row"><span class="foil f' + i + ' step-pack" aria-hidden="true"></span><span class="step-meta"><strong>' + f.name + '</strong><span>' + f.form + '</span></span><span class="tag">Sold out</span></div>';
       const n = counts[i];
-      return '<div class="step-row"><span class="foil f' + i + ' step-pack" aria-hidden="true"></span><span class="step-meta"><strong>' + f.name + '</strong><span>' + f.coat + '</span></span>' +
+      return '<div class="step-row"><span class="foil f' + i + ' step-pack" aria-hidden="true"></span><span class="step-meta"><strong>' + f.name + '</strong><span>' + f.form + '</span></span>' +
         '<span class="mini-stepper"><button type="button" data-act="step-dec" data-id="' + i + '" aria-label="Remove one ' + f.name + '"' + (n === 0 ? ' disabled' : '') + '><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><span>' + n + '</span>' +
         '<button type="button" data-act="step-inc" data-id="' + i + '" aria-label="Add one ' + f.name + '"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div>';
     }).join('');
     const action = count === 0
       ? { label: 'Fill with a mix', act: 'fill-mix' }
       : full ? { label: 'Delivery →', act: 'to-delivery' }
-      : { label: 'Mix in ' + (box.size - count) + ' bars', act: 'fill-mix' };
+      : { label: 'Mix in ' + (box.size - count) + ' packs', act: 'fill-mix' };
     return { title: 'My box',
       body:
-      '<div class="box-top"><h3>How hungry?</h3><button class="link-btn" type="button" data-act="undo"' + (box.undoStack.length ? '' : ' disabled') + '>Undo</button></div>' +
+      '<div class="box-top"><h3>What do you need?</h3><button class="link-btn" type="button" data-act="undo"' + (box.undoStack.length ? '' : ' disabled') + '>Undo</button></div>' +
       (last ? '<p class="last-action">Last: ' + last.label + '</p>' : '') +
       '<div class="choice-row" role="group" aria-label="Box size">' + sizes + '</div>' +
       cartonHTML(false) +
       '<div class="packed-row"><span>' + count + ' of ' + box.size + ' packed</span>' + (full ? '<button class="link-btn" type="button" data-act="remix">Remix</button>' : '') + '</div>' +
-      '<button class="row-link" type="button" data-act="box-ingredients">Ingredients &amp; allergens <span class="spacer"></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
+      '<button class="row-link" type="button" data-act="box-ingredients">Composition &amp; warnings <span class="spacer"></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
       '<div class="stepper-list">' + steps + '</div>' +
       '<button class="row-link" type="button" data-act="gift-open"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg> Add a gift note <span class="spacer"></span>' + (box.note ? '<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>') + '</button>' +
       '<div class="box-actions"><button class="link-btn" type="button" data-act="keep-browsing">Keep browsing</button><button class="link-btn" type="button" data-act="empty">Empty box</button></div>',
@@ -1328,12 +1355,12 @@ const SHEETS = {
     const rows = FLAVOURS.map((f, i) =>
       '<button class="flav-row" type="button" data-act="pick-flavour" data-id="' + i + '" data-slot="' + p.slot + '" aria-pressed="' + (box.slots[p.slot] === i) + '"' + (f.soldOut ? ' disabled' : '') + '>' +
       '<span class="foil f' + i + ' flav-pack" aria-hidden="true"></span>' +
-      '<span class="flav-meta"><strong>' + f.name + '</strong><span>' + f.coat + '</span></span>' +
+      '<span class="flav-meta"><strong>' + f.name + '</strong><span>' + f.form + '</span></span>' +
       '<span class="flav-price">' + money(f.price) + '</span>' +
       (box.slots[p.slot] === i ? '<svg class="ic check" aria-hidden="true"><use href="#i-check"/></svg>' : '') +
       (f.soldOut ? '<span class="tag">Sold out</span>' : '') + '</button>').join('');
-    return { title: filled ? 'Swap a bar' : 'Pick a bar',
-      body: '<p class="sheet-sub">Tap a flavour to fill this slot.</p><div class="flav-list">' + rows + '</div>' };
+    return { title: filled ? 'Swap a pack' : 'Pick a pack',
+      body: '<p class="sheet-sub">Tap a medicine to fill this slot.</p><div class="flav-list">' + rows + '</div>' };
   },
   makeroom(p) {
     const counts = box.counts();
@@ -1353,16 +1380,16 @@ const SHEETS = {
     removed.forEach(id => { if (id !== null) remCounts[id]++; });
     const remRows = remCounts.map((n, i) => n > 0 ? '<li><span>' + FLAVOURS[i].name + '</span><span>× ' + n + '</span></li>' : '').join('');
     return { title: 'Smaller box',
-      body: '<p class="sheet-sub">Switching to ' + p.size + ' bars keeps:</p><div class="kept-row">' + keptPacks + '</div>' +
+      body: '<p class="sheet-sub">Switching to ' + p.size + ' packs keeps:</p><div class="kept-row">' + keptPacks + '</div>' +
         '<p class="sheet-sub">These come out:</p><ul class="recipe-list">' + remRows + '</ul>',
-      foot: { left: '', action: { label: 'Switch to ' + p.size + ' bars', act: 'smaller-confirm' } } };
+      foot: { left: '', action: { label: 'Switch to ' + p.size + ' packs', act: 'smaller-confirm' } } };
   },
   soldout(p) {
     const f = FLAVOURS[p.id], a = FLAVOURS[f.altId];
     return { title: 'Sold out',
       body: '<h3>' + f.name + ' is sold out</h3>' +
-        '<p class="sheet-sub">It will be back soon. In the meantime, ' + a.name + ' has the same crunch and a ' + a.coat.toLowerCase() + '.</p>' +
-        '<div class="alt-card"><span class="foil f' + f.altId + '" aria-hidden="true"></span><span class="alt-meta"><strong>' + a.name + '</strong><span>' + a.coat + ' · ' + money(a.price) + '</span></span></div>' +
+        '<p class="sheet-sub">It will be back soon. In the meantime, ' + a.name + ' is a solid everyday alternative.</p>' +
+        '<div class="alt-card"><span class="foil f' + f.altId + '" aria-hidden="true"></span><span class="alt-meta"><strong>' + a.name + '</strong><span>' + a.form + ' · ' + money(a.price) + '</span></span></div>' +
         '<p style="margin-top:14px"><button class="link-btn" type="button" data-act="alt-view">View ' + a.name + '</button></p>',
       foot: { left: '', action: { label: 'Swap it in', act: 'alt-swap' } } };
   },
@@ -1396,12 +1423,12 @@ const SHEETS = {
       body: '<div class="cover-row" role="group" aria-label="Cover">' + pills + '</div>' +
         '<div class="note-scene"><div class="note" id="note">' +
         '<div class="note-pages">' +
-        '<div class="page page-left"><span class="foil f0 tape-pack tp1"><span class="tape"></span></span><span class="foil f3 tape-pack tp2"><span class="tape"></span></span><span class="note-word">Nibbo!</span></div>' +
+        '<div class="page page-left"><span class="foil f0 tape-pack tp1"><span class="tape"></span></span><span class="foil f3 tape-pack tp2"><span class="tape"></span></span><span class="note-word">SHIVA</span></div>' +
         '<div class="page page-right"><p class="note-msg" id="noteMsg"></p><svg class="note-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.3C5 8 6.8 6 9 6c1.2 0 2.3.6 3 1.6C12.7 6.6 13.8 6 15 6c2.2 0 4 2 4 4.7C19 15.7 12 20 12 20z" fill="currentColor"/></svg></div>' +
         '</div><div class="note-cover" id="noteCover"></div></div></div>' +
         '<button class="btn-dark note-toggle" type="button" data-act="note-toggle" id="noteToggle">Open note</button>' +
         '<label class="ta-label" for="noteText">Your message <span class="counter" id="noteCounter">0 / 120</span></label>' +
-        '<textarea class="note-ta" id="noteText" maxlength="120" placeholder="Six bars, six snack breaks. First one to the cupboard gets dibs!"></textarea>' +
+        '<textarea class="note-ta" id="noteText" maxlength="120" placeholder="Six medicine packs, one thoughtful box. Feel better soon!"></textarea>' +
         '<div class="ta-actions"><button class="link-btn" type="button" data-act="note-clear">Clear</button><button class="link-btn" type="button" data-act="note-undo">Undo</button></div>',
       foot: { left: 'Gift note', action: { label: 'Review →', act: 'to-review' } } };
   },
@@ -1411,7 +1438,7 @@ const SHEETS = {
       body: '<h3>Checkout preview</h3>' + cartonHTML(true) +
         '<ul class="lines">' + lineItemsHTML() + '</ul>' +
         '<div class="rev-line"><span>Delivery</span><span>' + deliveryLine() + '</span><span>' + money(deliveryPrice()) + '</span></div>' +
-        '<p class="allergen-line"><strong>Contains</strong> ' + (a.has.join(', ') || '—') + '. <strong>May contain</strong> ' + (a.may.join(', ') || '—') + '.</p>' +
+        '<p class="allergen-line">' + allergenText(a) + '</p>' +
         '<div class="rev-detail"><div><strong>Delivery details</strong><p>' + deliveryLine() + ' · ' + r.name + ', ' + r.addr + '</p></div><button class="link-btn" type="button" data-act="edit-delivery">Edit</button></div>' +
         '<div class="rev-detail"><div><strong>Gift note</strong><p>' + (box.note ? '“' + box.note + '”' : 'No gift note') + '</p></div><button class="link-btn" type="button" data-act="edit-note">Edit</button></div>',
       foot: { left: 'Total ' + money(subtotal() + deliveryPrice()), action: { label: 'Finish preview ✓', act: 'finish' } } };
