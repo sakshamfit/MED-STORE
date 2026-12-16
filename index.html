@@ -3,15 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHIVA MEDICAL STORE — Medicine Shop</title>
-<meta name="theme-color" id="themeMeta" content="#f7bdcb">
+<title>SHIVA MEDICAL STORE — Medicine Information</title>
+<meta name="theme-color" id="themeMeta" content="#c7ddc6">
+<meta name="description" content="Informational guide to common medicines, safer use and pharmacy credentials. No live stock, orders or payments; product and store details must be verified directly.">
 <link rel="icon" id="favicon" href="">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Titan+One&family=Caveat:wght@500&display=block" rel="stylesheet">
+<script>
+  try {
+    const savedTheme = localStorage.getItem("shiva-theme");
+    if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
+  } catch (_) {}
+</script>
 <style>
-@property --bg { syntax: '<color>'; inherits: true; initial-value: #f7bdcb; }
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #c7ddc6; }
 :root {
+  --site-font: "Manrope Variable", Manrope, Arial, sans-serif;
+  --display-font: "Manrope Variable", Manrope, Arial, sans-serif;
+  --page-text: var(--ink);
   --u: min(100vw / 1440, 100svh / 900);
   --t: min(18.5vw, 9.6svh);
   --pic: min(80vw, 40svh);
@@ -22,25 +29,73 @@
 @media (min-width: 600px) and (orientation: portrait) {
   :root { --t: min(17vw, 9svh); --pic: min(70vw, 44svh); }
 }
-body[data-flavour="0"] { --bg: #f7bdcb; --centre: 753; }
-body[data-flavour="1"] { --bg: #e8c2a6; --centre: 769; }
-body[data-flavour="2"] { --bg: #d9b8e8; --centre: 741; }
-body[data-flavour="3"] { --bg: #f6d38a; --centre: 769; }
-body[data-flavour="4"] { --bg: #b8ccf0; --centre: 761; }
+body[data-flavour="0"] { --bg: #c7ddc6; --centre: 753; }
+body[data-flavour="1"] { --bg: #b7d4c0; --centre: 769; }
+body[data-flavour="2"] { --bg: #c4dfd7; --centre: 741; }
+body[data-flavour="3"] { --bg: #dce6bd; --centre: 769; }
+body[data-flavour="4"] { --bg: #b8d6cb; --centre: 761; }
+
+html[data-theme="dark"] body {
+  --bg: #262322;
+  --ink: #f7f0e8;
+  --cream: #35302d;
+  --pink: #e887a0;
+  --page-text: var(--ink);
+  background-image:
+    radial-gradient(58% 52% at 52% 47%, rgba(255,255,255,.055), rgba(255,255,255,0) 58%),
+    linear-gradient(118deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.035) 50%, rgba(255,255,255,0) 58%);
+}
+html[data-theme="dark"] .theme-toggle { border-color: rgba(255, 248, 243, .68); color: #fff8f3; }
+html[data-theme="dark"] .theme-toggle:hover { background: rgba(255, 248, 243, .1); }
+html[data-theme="dark"] .site-head .pill-dark,
+html[data-theme="dark"] .tools .pill-dark { border: 1px solid rgba(58, 30, 30, .18); }
+html[data-theme="dark"] .story-word { color: #fff8f3; }
+html[data-theme="dark"] dialog#drawer .safe-card,
+html[data-theme="dark"] dialog#drawer .choice-btn,
+html[data-theme="dark"] dialog#drawer .cover-pill,
+html[data-theme="dark"] dialog#drawer .rev-detail,
+html[data-theme="dark"] dialog#drawer .summary-card,
+html[data-theme="dark"] dialog#drawer .note-ta,
+html[data-theme="dark"] dialog#drawer .page {
+  border-color: rgba(247, 240, 232, .2);
+  background: #403a36;
+  color: var(--ink);
+}
+html[data-theme="dark"] dialog#drawer .choice-btn[aria-pressed="true"],
+html[data-theme="dark"] dialog#drawer .cover-pill[aria-pressed="true"] {
+  border-color: var(--pink);
+  background: #553b44;
+}
+html[data-theme="dark"] dialog#drawer .safe-number { background: #543c43; }
+html[data-theme="dark"] dialog#drawer .alert { border-color: var(--pink); background: #563943; color: #fff2ee; }
+html[data-theme="dark"] dialog#drawer .alt-card { background: #49373d; }
+html[data-theme="dark"] dialog#drawer .drawer-foot,
+html[data-theme="dark"] dialog#drawer .flav-row,
+html[data-theme="dark"] dialog#drawer .menu-row,
+html[data-theme="dark"] dialog#drawer .info-faq,
+html[data-theme="dark"] dialog#drawer .info-faq details,
+html[data-theme="dark"] dialog#drawer .row-link,
+html[data-theme="dark"] dialog#drawer .step-row,
+html[data-theme="dark"] dialog#drawer .recipe-list li,
+html[data-theme="dark"] dialog#drawer .lines li,
+html[data-theme="dark"] dialog#drawer .rev-line {
+  border-color: rgba(247, 240, 232, .18);
+}
 
 html { box-sizing: border-box; }
 *, *::before, *::after { box-sizing: inherit; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color: var(--ink);
+  font-family: var(--site-font);
+  font-weight: 500;
+  color: var(--page-text);
   background-color: var(--bg);
   background-image:
     radial-gradient(58% 52% at 52% 47%, rgba(255,255,255,.12), rgba(255,255,255,0) 58%),
     linear-gradient(118deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.07) 50%, rgba(255,255,255,0) 58%);
   transition: --bg .48s ease, background-color .48s ease;
-  display: flex; align-items: center; justify-content: center;
-  min-height: 100svh; overflow: hidden;
+  display: block;
+  min-height: 100svh; overflow-x: hidden; overflow-y: auto;
 }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
@@ -68,30 +123,59 @@ button { font: inherit; color: inherit; }
 .foil.f4 { background-image: url("assets/pack-cutout-4.webp"); }
 
 /* ---------- frame & header ---------- */
+.hero-stage { min-height: 100svh; width: 100%; display: flex; align-items: center; justify-content: center; }
 .frame { position: relative; flex: 0 0 auto; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); overflow: hidden; }
+.loading-screen {
+  position: absolute; inset: 0; z-index: 80;
+  display: grid; align-content: center; justify-items: center; gap: 15px;
+  background: var(--bg); color: var(--page-text);
+  opacity: 1; visibility: visible;
+  transition: opacity .24s ease, visibility .24s ease;
+}
+.loading-screen.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-copy { margin: 0; font-size: clamp(14px, calc(16 * var(--u)), 18px); font-weight: 700; letter-spacing: .02em; }
+.lsv { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 44px; height: var(--lsv-size, 20px); color: currentColor; }
+.lsv-wave > span {
+  display: block; flex: 0 0 4px; height: 100%;
+  border-radius: 999px; background: currentColor; transform: scaleY(.632); transform-origin: center;
+  animation: lsv-wave-rise var(--_duration, 1000ms) ease-in-out infinite,
+    lsv-breathe var(--_duration, 1000ms) ease-in-out infinite alternate;
+}
+.lsv-wave > span:nth-child(2) { animation-delay: -140ms, -140ms; }
+.lsv-wave > span:nth-child(3) { animation-delay: -280ms, -280ms; }
+.lsv-wave > span:nth-child(4) { animation-delay: -420ms, -420ms; }
+.lsv-wave > span:nth-child(5) { animation-delay: -560ms, -560ms; }
+@keyframes lsv-breathe { to { opacity: .35; } }
+@keyframes lsv-wave-rise {
+  0%, 100% { transform: scaleY(.632); }
+  50% { transform: scaleY(1.581); }
+}
 .site-head {
   position: absolute; top: 0; left: 0; right: 0; height: calc(106 * var(--u));
   padding: 0 calc(112 * var(--u));
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+  background: transparent;
 }
 .logo {
-  justify-self: start; background: none; border: none; cursor: pointer; padding: 0;
-  font-family: 'Titan One', sans-serif; color: var(--ink);
-  display: flex; flex-direction: column; align-items: flex-start; line-height: .95;
+  grid-column: 2; justify-self: center; background: none; border: none; cursor: pointer; padding: 0;
+  font-family: var(--display-font); color: var(--page-text);
+  display: flex; flex-direction: column; align-items: center; line-height: .95;
   transform: rotate(-8deg) skewX(-10deg);
   transition: transform .24s cubic-bezier(.34,1.3,.64,1);
 }
-.logo-main { font-size: clamp(40px, calc(62 * var(--u)), 70px); line-height: 1; }
-.logo-sub { font-size: clamp(9px, calc(13 * var(--u)), 15px); letter-spacing: .34em; margin-top: 5px; }
+.logo-main { font-size: clamp(40px, calc(62 * var(--u)), 70px); font-weight: 700; line-height: 1; }
+.logo-sub { font-family: var(--site-font); font-size: clamp(9px, calc(13 * var(--u)), 15px); font-weight: 700; letter-spacing: .24em; margin-top: 5px; }
 .logo:hover { transform: rotate(-12deg) skewX(-10deg) scale(1.04); }
-.main-nav { display: flex; gap: calc(50 * var(--u)); }
-.nav-item {
-  position: relative; background: none; border: none; cursor: pointer; padding: 4px 2px;
-  font-weight: 700; font-size: clamp(14px, calc(17.5 * var(--u)), 19px); color: var(--ink);
+.head-right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 12px; }
+.site-head .menu-btn { border-color: var(--page-text); color: var(--page-text); }
+.theme-toggle {
+  display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center;
+  border: 1px solid rgba(58, 30, 30, .28); border-radius: 50%; background: transparent;
+  color: var(--page-text); cursor: pointer; transition: background .18s ease, transform .18s ease;
 }
-.nav-item:not(.active):hover { text-decoration: underline; text-underline-offset: 6px; }
-.nav-item .wave { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); width: 72px; height: 9px; }
-.head-right { justify-self: end; display: flex; align-items: center; gap: 12px; }
+.theme-toggle:hover { background: rgba(58, 30, 30, .08); }
+.theme-toggle:active { transform: scale(.95); }
+.theme-toggle .ic { width: 20px; height: 20px; }
 .pill-dark {
   background: var(--ink); color: var(--cream); border: none; border-radius: 999px;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -101,7 +185,7 @@ button { font: inherit; color: inherit; }
 .box-pill { height: calc(57 * var(--u)); padding: 0 calc(22 * var(--u)); font-size: calc(16 * var(--u)); }
 .box-pill .ic { width: 1.3em; height: 1.3em; }
 .bubble {
-  background: var(--bg); color: var(--ink);
+  background: var(--bg); color: var(--page-text);
   min-width: calc(26 * var(--u)); height: calc(26 * var(--u)); padding: 0 6px;
   border-radius: 999px; display: grid; place-items: center;
   font-size: calc(14 * var(--u)); font-weight: 800;
@@ -117,12 +201,12 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 .eyebrow-ic { width: calc(20 * var(--u)); height: calc(20 * var(--u)); transition: transform .56s cubic-bezier(.2,.75,.24,1); }
-.eyebrow .rule { width: 2.86em; height: 2px; background: var(--ink); }
+.eyebrow .rule { width: 2.86em; height: 2px; background: var(--page-text); }
 
 /* ---------- flavour name ---------- */
 .name-holder { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-.flavour-name { margin: 0; font-family: 'Anton', sans-serif; text-transform: uppercase;
-  font-size: calc(200 * var(--u)); line-height: 1; letter-spacing: -.022em; color: var(--ink); }
+.flavour-name { margin: 0; font-family: var(--display-font); font-weight: 700; text-transform: uppercase;
+  font-size: calc(200 * var(--u)); line-height: .92; letter-spacing: -.022em; color: var(--page-text); }
 .flavour-name .l1 { position: absolute; left: calc(102 * var(--u)); top: calc(231 * var(--u)); }
 .flavour-name .l2 { position: absolute; right: calc(122 * var(--u)); top: calc(420 * var(--u)); text-align: right; }
 
@@ -167,10 +251,10 @@ body[data-flavour="0"] .seal { opacity: 1; }
 .tools { margin-top: calc(30 * var(--u)); height: calc(56 * var(--u)); width: calc(420 * var(--u));
   display: flex; align-items: stretch; gap: calc(18 * var(--u)); font-size: calc(19 * var(--u)); }
 .stepper {
-  flex: 0 0 33%; border: 2px solid var(--ink); border-radius: 999px;
+  flex: 0 0 33%; border: 2px solid var(--page-text); border-radius: 999px;
   display: flex; align-items: center; justify-content: space-between; padding: 0 calc(14 * var(--u));
 }
-.stepper button { background: none; border: none; cursor: pointer; padding: 4px; display: grid; place-items: center; color: var(--ink); }
+.stepper button { background: none; border: none; cursor: pointer; padding: 4px; display: grid; place-items: center; color: var(--page-text); }
 .stepper button .ic { width: 1.1em; height: 1.1em; transition: transform .2s ease; }
 .stepper button:hover .ic { transform: scale(1.27); }
 .stepper button:disabled { opacity: .3; cursor: default; }
@@ -189,11 +273,11 @@ body[data-flavour="0"] .seal { opacity: 1; }
   font-size: calc(16 * var(--u)); z-index: 3;
 }
 .arrow-btn {
-  width: 3.03em; height: 3.03em; border-radius: 50%; border: 2px solid var(--ink);
-  background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center;
+  width: 3.03em; height: 3.03em; border-radius: 50%; border: 2px solid var(--page-text);
+  background: transparent; color: var(--page-text); cursor: pointer; display: grid; place-items: center;
   margin-bottom: calc(6 * var(--u));
 }
-.arrow-btn:hover { background: var(--ink); color: var(--cream); }
+.arrow-btn:hover { background: var(--page-text); color: var(--bg); }
 .arrow-btn:active { transform: scale(.956); }
 .pick {
   width: calc(.6 * var(--packet)); height: 100%; background: none; border: none; cursor: pointer; padding: 0;
@@ -206,7 +290,7 @@ body[data-flavour="0"] .seal { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .pick:hover .pack { transform: translateY(-12%) scale(1.15) rotate(0deg); }
 }
-.under { width: 53%; height: calc(13 * var(--u)); border-top: 3px solid var(--ink); border-radius: 50%;
+.under { width: 53%; height: calc(13 * var(--u)); border-top: 3px solid var(--page-text); border-radius: 50%;
   transform: rotate(-4deg); opacity: 0; transition: opacity .3s ease; margin-top: calc(4 * var(--u)); }
 .pick.active .under { opacity: 1; }
 .tip {
@@ -252,8 +336,8 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 .drawer-inner { display: flex; flex-direction: column; height: 100%; }
 .drawer-head { display: grid; grid-template-columns: 44px 1fr auto 44px; align-items: center; gap: 12px; padding: 18px 20px 10px; }
-.drawer-title { margin: 0; font-family: 'Anton', sans-serif; text-transform: uppercase; letter-spacing: -.01em;
-  font-size: clamp(35px, 8vw, 45px); line-height: 1.05; }
+.drawer-title { margin: 0; font-family: var(--display-font); font-weight: 700; text-transform: uppercase; letter-spacing: -.01em;
+  font-size: clamp(35px, 8vw, 45px); line-height: .95; }
 .drawer-progress { font-weight: 800; font-size: 13px; letter-spacing: .12em; opacity: .6; }
 .circle-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink);
   background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
@@ -298,14 +382,24 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 /* story sheet */
 .story-card { background: repeating-conic-gradient(from 0deg at 50% 38%, #d55575 0 12deg, #c94a68 12deg 24deg);
   border-radius: 20px; padding: 26px 20px 18px; text-align: center; overflow: hidden; }
-.story-word { font-family: 'Titan One', sans-serif; color: var(--cream); font-size: 44px; line-height: 1;
+.story-word { font-family: var(--display-font); font-weight: 700; color: var(--cream); font-size: 44px; line-height: 1;
   display: inline-block; transform: rotate(-8deg) skewX(-10deg); }
 .story-packs { display: flex; justify-content: center; margin-top: 12px; }
 .story-packs .foil { height: 110px; margin: 0 -8px; }
 .story-packs .foil:nth-child(1) { transform: rotate(-14deg); }
 .story-packs .foil:nth-child(3) { transform: rotate(14deg); }
 .story-body p { font-size: 15.5px; line-height: 1.6; }
-.sig { font-family: 'Caveat', cursive; font-size: 34px; margin: 18px 0 8px; }
+.sig { font-family: var(--display-font); font-size: 38px; font-weight: 700; margin: 18px 0 8px; }
+.safe-list { display: grid; gap: 10px; margin: 14px 0 18px; }
+.safe-card { display: flex; align-items: flex-start; gap: 12px; padding: 14px; background: #fff; border: 1px solid rgba(58,30,30,.13); border-radius: 16px; }
+.safe-number { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #fdf0f2; color: var(--pink); font-size: 12px; font-weight: 900; }
+.safe-copy strong { display: block; margin: 1px 0 4px; font-size: 15px; }
+.safe-copy p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.info-faq { margin-top: 18px; border-top: 1px solid rgba(58,30,30,.14); }
+.info-faq details { border-bottom: 1px solid rgba(58,30,30,.14); padding: 12px 0; }
+.info-faq summary { font-weight: 800; cursor: pointer; }
+.info-faq p { margin: 8px 0 2px; font-size: 14px; line-height: 1.5; }
+.choice-btn.info-static { cursor: default; }
 
 /* choice buttons */
 .choice-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 16px; }
@@ -407,8 +501,8 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 .tape-pack.tp2 { right: 8%; top: 28%; transform: rotate(7deg); }
 .tape { position: absolute; width: 34%; height: 9px; background: rgba(246,211,138,.55); left: 33%; top: -4px; }
 .note-word { position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%) rotate(-8deg) skewX(-10deg);
-  font-family: 'Titan One', sans-serif; font-size: 17px; }
-.note-msg { font-family: 'Caveat', cursive; font-weight: 500; line-height: 1.15; height: 100%; overflow: hidden; margin: 0; word-break: break-word; }
+  font-family: var(--display-font); font-size: 19px; font-weight: 700; }
+.note-msg { font-family: var(--site-font); font-weight: 500; line-height: 1.15; height: 100%; overflow: hidden; margin: 0; word-break: break-word; }
 .note-msg.empty { opacity: .35; }
 .note-msg.compact { line-height: 1.05; }
 .note-heart { position: absolute; right: 8px; bottom: 8px; width: 18px; height: 18px; color: var(--pink); }
@@ -447,11 +541,14 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 /* ---------- stacked layout ---------- */
 @media (max-width: 819px), (orientation: portrait) {
   body { display: block; overflow: auto; }
+  .hero-stage { display: block; min-height: 100svh; }
   .frame { width: auto; height: auto; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding-bottom: 28px; }
-  .site-head { position: static; width: 100%; height: auto; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; }
-  .logo-main { font-size: clamp(30px, 8vw, 56px); }
+  .site-head { position: static; width: 100%; height: auto; padding: 12px 18px; display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto; align-items: center; justify-items: center; column-gap: 0; row-gap: 8px; }
+  .logo { grid-column: 1; grid-row: 1; justify-self: center; }
+  .logo-main { font-size: clamp(34px, 9vw, 58px); }
   .logo-sub { font-size: clamp(7px, 2.3vw, 10px); letter-spacing: .16em; margin-top: 4px; }
-  .main-nav { display: none; }
+
+  .head-right { grid-column: 1; grid-row: 2; justify-self: end; gap: 8px; }
   .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; background: none;
     border: 2px solid var(--ink); border-radius: 50%; cursor: pointer; color: var(--ink); }
   .box-pill { height: clamp(40px, 11vw, 52px); font-size: 15px; }
@@ -477,6 +574,15 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 @media (max-width: 540px) {
   dialog#drawer { width: 100vw; }
 }
+@media (max-width: 380px) {
+  .site-head { padding: 12px; column-gap: 6px; }
+  .logo-main { font-size: 32px; }
+  .logo-sub { font-size: 7px; }
+  .head-right { gap: 5px; }
+  .box-pill { padding: 0 10px; }
+  .box-pill .ic { display: none; }
+  .bubble { min-width: 22px; height: 22px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -494,6 +600,8 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
   <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></g></symbol>
   <symbol id="i-burst" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.1 15.4A8.7 8.7 0 0 1 8.6 3.9 8.8 8.8 0 1 0 20.1 15.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 19.5 6.5"/></g></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5 4 9.5l5-5"/><path d="M4 9.5h9.5a5.5 5.5 0 0 1 0 11H10"/></g></symbol>
   <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8.5L19.5 8v12.5H6z"/><path d="M14.5 3.5V8h5"/><path d="M12 16.6c-.9-.7-2.7-1.8-2.7-3.2 0-.9.7-1.6 1.6-1.6.5 0 .9.2 1.1.5.2-.3.6-.5 1.1-.5.9 0 1.6.7 1.6 1.6 0 1.4-1.8 2.5-2.7 3.2z"/></g></symbol>
@@ -501,17 +609,22 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 
 <div class="grain" aria-hidden="true"></div>
 
+<div class="hero-stage">
 <div class="frame" id="frame">
+  <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite" aria-label="Loading medicine information">
+    <span class="lsv lsv-wave" aria-hidden="true" style="--lsv-size:32px;--_duration:1000ms;color:var(--pink)">
+      <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span>
+    </span>
+    <span class="loading-copy">Preparing the medicine guide…</span>
+  </div>
   <header class="site-head">
     <button class="logo" type="button" data-act="logo" aria-label="Shiva Medical Store home"><span class="logo-main">SHIVA</span><span class="logo-sub">MEDICAL STORE</span></button>
-    <nav class="main-nav" aria-label="Main">
-      <button class="nav-item active" type="button" data-act="nav-flavours">Medicines<svg class="wave" viewBox="0 0 72 9" aria-hidden="true"><path d="M1 4.5 Q7 .5 13 4.5 T25 4.5 T37 4.5 T49 4.5 T61 4.5 T71 4.5" fill="none" stroke="#3a1e1e" stroke-width="2.5" stroke-linecap="round"/></svg></button>
-      <button class="nav-item" type="button" data-act="nav-story">Our story</button>
-      <button class="nav-item" type="button" data-act="nav-delivery">Delivery</button>
-    </nav>
     <div class="head-right">
-      <button class="pill-dark box-pill" type="button" id="boxPill" data-act="open-box">
-        <svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span>My box</span><span class="bubble" id="bubble">0</span>
+      <button class="pill-dark box-pill" type="button" id="boxPill" data-act="safe-open" aria-label="Open safe-use guide">
+        <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Safe use</span><span class="bubble" id="bubble" aria-label="4 safety basics">4</span>
+      </button>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme">
+        <svg class="ic" aria-hidden="true"><use id="themeIcon" href="#i-moon"/></svg>
       </button>
       <button class="menu-btn" type="button" data-act="open-menu" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -536,7 +649,7 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
     <p class="desc" id="desc"></p>
     <button class="ing-link" type="button" data-act="ing-link">Composition &amp; warnings <svg class="ic plus-ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
     <div class="tools" id="tools"></div>
-    <p class="grow-note" id="growNote" hidden></p>
+    <p class="grow-note" id="storeInfo"><strong>Store credentials:</strong> No licence, pharmacist registration or certificates are verified here. Check current documents with the relevant authority. <a class="store-info-link" href="#medicine-library">Explore the medicine reference ↓</a></p>
   </section>
 
   <div class="lineup" id="lineup">
@@ -544,6 +657,8 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
     <button class="arrow-btn" type="button" data-act="next" aria-label="Next medicine"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </div>
 </div>
+</div>
+<div id="medicine-reference-root"></div>
 
 <dialog id="drawer" aria-label="Shiva Medical Store drawer">
   <div class="drawer-inner">
@@ -559,7 +674,7 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
         <span class="foot-left" id="footLeft"></span>
         <span class="foot-action" id="footAction"></span>
       </div>
-      <p class="foot-note">Local preview · Nothing will be charged or sent</p>
+      <p class="foot-note">General information only · Not medical advice</p>
     </div>
   </div>
 </dialog>
@@ -571,46 +686,46 @@ dialog#drawer::backdrop { background: rgba(58,18,28,.36); backdrop-filter: blur(
 'use strict';
 /* ================= data ================= */
 const FLAVOURS = [
-  { name: 'Vitamin C', lines: ['Vitamin', 'C'], price: 295, form: 'Effervescent tablets', pack: '20 tablets', bg: '#f7bdcb',
-    desc: 'Orange-flavour effervescent vitamin C tablets with zinc. A 20-tablet tube; read the pack for directions.',
-    ing: 'Example ingredients: vitamin C, zinc, citric acid, sodium bicarbonate, sorbitol and orange flavour. Check the pack for the exact formulation.',
+  { name: 'Vitamin C', lines: ['Vitamin', 'C'], price: 295, form: 'Vitamin supplement', pack: 'Read the product label', bg: '#c7ddc6',
+    desc: 'SHIVA MEDICAL STORE is an information guide, not a sales page or live stock list. Vitamin C products vary; check the exact ingredients, strength and warnings.',
+    ing: 'Vitamin C products vary in strength and may include other active ingredients, sweeteners or sodium. Check the exact contents, directions and warnings on the current pack. Supplements are not a substitute for advice about your health or a balanced diet.',
     has: [], may: [],
     alt: 'Orange effervescent vitamin C tube bursting open with orange and white tablets and bubbles flying around it.',
     img: 'assets/burst-0.webp' },
-  { name: 'Omega 3', lines: ['Omega', '3'], price: 295, form: 'Fish oil capsules', pack: '60 capsules', bg: '#e8c2a6',
-    desc: 'Fish-oil softgel capsules containing omega-3 fatty acids. A 60-capsule bottle; check the label for directions.',
-    ing: 'Example ingredients: fish oil, gelatin, glycerol, purified water and vitamin E. Check the pack for the exact formulation.',
-    has: ['fish'], may: [],
+  { name: 'Omega 3', lines: ['Omega', '3'], price: 295, form: 'Omega-3 supplement', pack: 'Read the product label', bg: '#b7d4c0',
+    desc: 'Omega-3 supplements vary in source and strength. Check for fish allergens and review the exact label before using a supplement alongside medicines.',
+    ing: 'Omega-3 products may come from fish, algae or other sources. Check the source, serving size, amount of each listed omega-3 and allergen declaration on the current pack. Ask a pharmacist if you take medicines or have questions about whether a supplement is suitable.',
+    has: [], may: [],
     alt: 'Amber supplement bottle tipped over with golden softgel capsules spilling and flying around it.',
     img: 'assets/burst-1.webp' },
-  { name: 'Cough Syrup', lines: ['Cough', 'Syrup'], price: 275, form: 'Syrup 250 ml', pack: '250 ml bottle', bg: '#d9b8e8',
-    desc: 'Honey and lemon cough syrup in a 250 ml bottle. Check the label for age guidance and directions; ask a pharmacist if unsure.',
-    ing: 'Example ingredients: honey, glycerol, lemon, thyme extract, preservative and purified water. Check the pack for the exact formulation.',
+  { name: 'Cough Syrup', lines: ['Cough', 'Syrup'], price: 275, form: 'Cough preparation', pack: 'Read the product label', bg: '#c4dfd7',
+    desc: 'Cough and cold products can contain several active ingredients. Check age guidance and avoid taking two products with the same ingredient.',
+    ing: 'Formulas vary and may combine ingredients for different symptoms. Check every active ingredient, age limits, directions and warnings on the pack. Ask a pharmacist before combining cough or cold products, especially when choosing for a child.',
     has: [], may: [],
     alt: 'Lilac cough syrup bottle with a honey dipper dripping golden syrup, lemon slices and lilac flowers around it.',
     img: 'assets/burst-2.webp' },
-  { name: 'Daily Vitamins', lines: ['Daily', 'Vitamins'], price: 295, form: 'Multivitamin tablets', pack: '30 tablets', bg: '#f6d38a',
-    desc: 'Multivitamin tablets in a 30-tablet jar. Check the pack for nutrient content and directions.',
-    ing: 'Example contents: vitamins and minerals, including vitamin C, B-complex and D3, plus tablet excipients. Check the pack for full details.',
+  { name: 'Daily Vitamins', lines: ['Daily', 'Vitamins'], price: 295, form: 'Multivitamin supplement', pack: 'Read the product label', bg: '#dce6bd',
+    desc: 'Multivitamins differ in nutrients and amounts. Compare the full ingredient lists and avoid doubling nutrients across products.',
+    ing: 'Nutrient amounts, forms and added ingredients vary between products. Check the amount per serving, directions, warnings and the full ingredient list. Ask a pharmacist before combining supplements with medicines or other supplements.',
     has: [], may: [],
     alt: 'Open yellow vitamin jar with colourful round tablets bursting out and flying around it.',
     img: 'assets/burst-3.webp' },
-  { name: 'Pain Relief', lines: ['Pain', 'Relief'], price: 325, form: 'Film-coated tablets', pack: '24 tablets', bg: '#b8ccf0',
-    desc: 'Ibuprofen tablets in a 24-tablet blister pack. Read the pack and ask a pharmacist whether ibuprofen is suitable for you.',
-    ing: 'Example contents: ibuprofen, a tablet coating and excipients. Check the pack for the exact strength, ingredients and directions.',
+  { name: 'Pain Relief', lines: ['Pain', 'Relief'], price: 325, form: 'Pain-relief medicine', pack: 'Read the product label', bg: '#b8d6cb',
+    desc: 'Pain-relief products use different active ingredients and strengths. Check the exact label; anti-inflammatory medicines such as ibuprofen are not suitable for everyone.',
+    ing: 'Pain-relief medicines are not interchangeable. Check the active ingredient, strength, directions and warnings; combination products may contain ingredients found in other medicines. Ask a pharmacist if you are unsure whether a product is appropriate.',
     has: [], may: [],
     alt: 'Blue and silver blister pack with white round tablets popping out and flying around it.',
     img: 'assets/burst-4.webp' }
 ];
 const SIZES = [6, 12, 18];
 const WINDOWS = [
-  { name: 'Morning van', time: '10 am – 1 pm', price: 350 },
-  { name: 'Evening courier', time: '5 – 8 pm', price: 550 }
+  { name: 'Delivery details', time: 'Confirm timing and fees with the store', price: 0 },
+  { name: 'Collection details', time: 'Confirm availability with the store', price: 0 }
 ];
 const RECIPIENTS = [
-  { name: 'Tali Pip', addr: 'The Pantry Loft, 6 Meadow Lane, Larkfield' },
-  { name: 'Nico Ash', addr: 'Studio Nine, 21 Market Street, Larkfield' },
-  { name: 'Uma Bloom', addr: 'Bramble Cottage, 9 Hazel Grove, Larkfield' }
+  { name: 'Store details', addr: 'No verified address supplied on this website' },
+  { name: 'Delivery details', addr: 'Confirm arrangements directly with SHIVA MEDICAL STORE' },
+  { name: 'Medicine information', addr: 'Check current availability and requirements with the store' }
 ];
 const LEANS = [-11, -6, 3, 7, 12];
 const TIPS = [-4, 2, -2, 5, -3, 3, -5, 4, -2, 2, -4, 5, -3, 3, -2, 4, -5, 2];
@@ -631,8 +746,8 @@ function starPoints(cx, cy, rO, rI, n) {
 }
 function sealSVG() {
   return '<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg"><polygon points="' + starPoints(70, 70, 68, 56, 18) + '" fill="#d55575"/>' +
-    '<text x="70" y="66" text-anchor="middle" font-family="Anton, sans-serif" font-size="31" fill="#3a1e1e">BEST</text>' +
-    '<text x="70" y="96" text-anchor="middle" font-family="Anton, sans-serif" font-size="31" fill="#3a1e1e">SELLER</text>' +
+    '<text x="70" y="66" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="20" fill="#3a1e1e">MEDICINE</text>' +
+    '<text x="70" y="96" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="31" fill="#3a1e1e">GUIDE</text>' +
     '<path d="M44 106q26-8 52 0" stroke="#3a1e1e" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>';
 }
 function coverSVG(i) {
@@ -645,9 +760,9 @@ function coverSVG(i) {
     return '<svg viewBox="0 0 360 462" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="462" fill="#f4b6c2"/><g>' + rays + '</g>' +
       '<circle cx="180" cy="258" r="96" fill="#d55575"/>' +
       '<rect x="118" y="228" width="124" height="60" rx="30" fill="#fff8f3" transform="rotate(-18 180 258)"/>' +
-      '<text x="180" y="92" text-anchor="middle" font-family="Anton, sans-serif" font-size="84" fill="#3a1e1e">FOR YOU!</text>' +
+      '<text x="180" y="92" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="84" fill="#3a1e1e">FOR YOU!</text>' +
       '<path d="M70 112 q14 -8 28 0 t28 0 t28 0 t28 0 t28 0" stroke="#3a1e1e" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-      '<text x="180" y="432" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#3a1e1e">A LITTLE CARE, A LOT OF LOVE</text></svg>';
+      '<text x="180" y="432" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="22" fill="#3a1e1e">A LITTLE CARE, A LOT OF LOVE</text></svg>';
   }
   if (i === 1) {
     const conf = [[30, 60, -20, '#fff8f3'], [300, 50, 15, '#d55575'], [40, 200, 30, '#f6d38a'], [310, 210, -25, '#fff8f3'],
@@ -655,12 +770,12 @@ function coverSVG(i) {
     let dashes = '';
     conf.forEach(c => { dashes += '<rect x="' + c[0] + '" y="' + c[1] + '" width="26" height="9" rx="4.5" fill="' + c[3] + '" transform="rotate(' + c[2] + ' ' + c[0] + ' ' + c[1] + ')"/>'; });
     return '<svg viewBox="0 0 360 462" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="462" fill="#d9b8e8"/>' + dashes +
-      '<text x="180" y="104" text-anchor="middle" font-family="Anton, sans-serif" font-size="74" fill="#3a1e1e">HAPPY</text>' +
-      '<text x="180" y="182" text-anchor="middle" font-family="Anton, sans-serif" font-size="74" fill="#3a1e1e">BIRTHDAY</text>' +
+      '<text x="180" y="104" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="74" fill="#3a1e1e">HAPPY</text>' +
+      '<text x="180" y="182" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="74" fill="#3a1e1e">BIRTHDAY</text>' +
       '<rect x="110" y="318" width="140" height="56" rx="28" fill="#d55575"/>' +
       '<rect x="172" y="252" width="16" height="68" rx="4" fill="#fff8f3"/>' +
       '<path d="M180 214 q11 15 0 24 q-11 -9 0 -24" fill="#f6d38a" stroke="#d55575" stroke-width="2"/>' +
-      '<text x="180" y="432" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#3a1e1e">MAKE A WISH, STAY WELL</text></svg>';
+      '<text x="180" y="432" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="22" fill="#3a1e1e">MAKE A WISH, STAY WELL</text></svg>';
   }
   let stripes = '';
   for (let k = 0; k < 7; k++) {
@@ -668,12 +783,12 @@ function coverSVG(i) {
     stripes += '<path d="M0 ' + y + ' q45 -12 90 0 t90 0 t90 0 t90 0" stroke="#e8b45c" stroke-width="10" fill="none"/>';
   }
   return '<svg viewBox="0 0 360 462" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="462" fill="#f6d38a"/>' + stripes +
-    '<text x="180" y="72" text-anchor="middle" font-family="Anton, sans-serif" font-size="26" letter-spacing="6" fill="#3a1e1e">A BIG FAT</text>' +
-    '<text x="180" y="122" text-anchor="middle" font-family="Anton, sans-serif" font-size="50" fill="#3a1e1e">GET WELL</text>' +
+    '<text x="180" y="72" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="26" letter-spacing="6" fill="#3a1e1e">A BIG FAT</text>' +
+    '<text x="180" y="122" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="50" fill="#3a1e1e">GET WELL</text>' +
     '<polygon points="' + starPoints(180, 272, 122, 102, 18) + '" fill="#3a1e1e"/>' +
-    '<text x="180" y="264" text-anchor="middle" font-family="Anton, sans-serif" font-size="44" fill="#f6d38a">THANK</text>' +
-    '<text x="180" y="310" text-anchor="middle" font-family="Anton, sans-serif" font-size="44" fill="#f6d38a">YOU!</text>' +
-    '<text x="180" y="432" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#3a1e1e">WITH LOVE, ALWAYS</text></svg>';
+    '<text x="180" y="264" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="44" fill="#f6d38a">THANK</text>' +
+    '<text x="180" y="310" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="44" fill="#f6d38a">YOU!</text>' +
+    '<text x="180" y="432" text-anchor="middle" font-family="Manrope Variable, Manrope, Arial, sans-serif" font-size="22" fill="#3a1e1e">WITH LOVE, ALWAYS</text></svg>';
 }
 function stampSVG() {
   return '<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg"><polygon points="' + starPoints(70, 70, 68, 58, 32) + '" fill="#d55575"/>' +
@@ -792,13 +907,35 @@ const dialog = $('#drawer'), pane = $('#pane'), titleEl = $('#drawerTitle'), pro
   backBtn = $('#backBtn'), footLeft = $('#footLeft'), footAction = $('#footAction'),
   toast = $('#toast'), liveEl = $('#live'), bubble = $('#bubble'),
   nameHolder = $('#nameHolder'), nameL1 = $('#nameL1'), nameL2 = $('#nameL2'), descEl = $('#desc'),
-  toolsEl = $('#tools'), growNote = $('#growNote'), indexEl = $('#index'), eyebrowIc = $('#eyebrowIc'),
-  stageEl = $('#stage'), lineupEl = $('#lineup'), frameEl = $('#frame');
+  toolsEl = $('#tools'), indexEl = $('#index'), eyebrowIc = $('#eyebrowIc'),
+  stageEl = $('#stage'), lineupEl = $('#lineup'), frameEl = $('#frame'), loadingScreen = $('#loadingScreen');
 let stack = [], scrollMem = {}, prevKey = '', drawerOpener = null;
 let toastOpen = false, toastTimer = null, noteSnapshot = '';
 const bursts = [];
 
 function announce(msg) { liveEl.textContent = ''; requestAnimationFrame(() => { liveEl.textContent = msg; }); }
+function applyTheme(theme, persist = true) {
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('#themeIcon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+  $('#themeToggle').setAttribute('aria-label', 'Dark theme');
+  $('#themeToggle').setAttribute('aria-pressed', dark ? 'true' : 'false');
+  $('#themeToggle').title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  $('#themeMeta').content = dark ? '#262322' : FLAVOURS[current].bg;
+  if (persist) {
+    try { localStorage.setItem('shiva-theme', dark ? 'dark' : 'light'); } catch (_) {}
+  }
+}
+let loaderToken = 0;
+function showLoadingScreen() {
+  loaderToken++;
+  loadingScreen.classList.remove('is-done');
+  return loaderToken;
+}
+function finishLoadingScreen(token, startedAt, minimum = 460) {
+  const wait = Math.max(0, minimum - (performance.now() - startedAt));
+  setTimeout(() => { if (token === loaderToken) loadingScreen.classList.add('is-done'); }, wait);
+}
 
 /* build bursts + lineup */
 FLAVOURS.forEach((f, i) => {
@@ -830,42 +967,20 @@ descEl.textContent = FLAVOURS[0].desc;
 
 /* ================= hero rendering ================= */
 function renderTools() {
-  const f = FLAVOURS[current], count = box.count();
-  growNote.hidden = true;
-  if (f.soldOut) {
-    toolsEl.innerHTML = '<span class="soldout-tag">✱ Sold out</span>' +
-      '<button class="pill-dark" type="button" data-act="try-alt">Try ' + FLAVOURS[f.altId].name + ' <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
-    return;
-  }
-  const fits = count + qty <= 18;
-  if (count >= box.size || !fits) {
-    toolsEl.innerHTML = '<button class="pill-dark" type="button" data-act="swap-open">Full box · Swap a pack <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
-    return;
-  }
   toolsEl.innerHTML =
-    '<div class="stepper" role="group" aria-label="Quantity">' +
-    '<button type="button" data-act="qty-dec" aria-label="One fewer"' + (qty <= 1 ? ' disabled' : '') + '><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>' +
-    '<span class="qty">' + qty + '</span>' +
-    '<button type="button" data-act="qty-inc" aria-label="One more"' + (count + qty >= 18 ? ' disabled' : '') + '><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>' +
-    '<button class="pill-dark" type="button" data-act="add">Add to box <span class="price-div" aria-hidden="true"></span> ' + money(f.price * qty) + '</button>';
-  if (count + qty > box.size) {
-    const next = SIZES.find(s => s >= count + qty);
-    growNote.textContent = 'This moves your mix to a ' + next + '-pack box.';
-    growNote.hidden = false;
-  }
+    '<div class="stepper info-chip" aria-label="General information only"><span class="qty">Info only</span></div>' +
+    '<button class="pill-dark" type="button" data-act="safe-open">Read safe-use guide <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
 }
 function updateBubble(bump) {
-  const n = box.count();
-  bubble.textContent = n;
-  bubble.style.opacity = n ? '1' : '0';
+  bubble.textContent = '4';
+  bubble.style.opacity = '1';
   if (bump && !RM) bubble.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.36)', offset: .5 }, { transform: 'scale(1)' }], { duration: 385, easing: 'ease' });
 }
 function renderLineupBadges() {
-  const counts = box.counts();
-  picks.forEach((p, i) => {
+  picks.forEach(p => {
     const b = p.querySelector('.badge');
-    b.hidden = counts[i] === 0;
-    b.textContent = counts[i];
+    b.hidden = true;
+    b.textContent = '';
   });
 }
 function syncBox() {
@@ -885,7 +1000,7 @@ function goTo(i, dir) {
   dir = dir || (i > current ? 1 : -1);
   current = i;
   document.body.dataset.flavour = i;
-  $('#themeMeta').content = FLAVOURS[i].bg;
+  $('#themeMeta').content = document.documentElement.dataset.theme === 'dark' ? '#262322' : FLAVOURS[i].bg;
   bursts.forEach((b, k) => b.classList.toggle('current', k === i));
   const b = bursts[i];
   if (burstAnim) burstAnim.cancel();
@@ -893,7 +1008,14 @@ function goTo(i, dir) {
     { transform: 'translateX(' + (dir * 9) + '%) rotate(' + (dir * 10) + 'deg) scale(.88)' },
     { transform: 'none' }
   ], { duration: 495, easing: EASE });
-  ensureSplit(i).then(() => flyPieces(i));
+  const waitForSplit = splitState[i] === 0 || splitState[i] === 1;
+  const startedAt = performance.now();
+  const loadingToken = waitForSplit ? showLoadingScreen() : ++loaderToken;
+  if (!waitForSplit) loadingScreen.classList.add('is-done');
+  ensureSplit(i).then(ok => {
+    if (ok) flyPieces(i);
+    if (waitForSplit) finishLoadingScreen(loadingToken, startedAt);
+  });
   nameL1.textContent = FLAVOURS[i].lines[0];
   nameL2.textContent = FLAVOURS[i].lines[1];
   if (!RM) nameHolder.animate([{ opacity: 0, transform: 'translateY(10%) rotate(2deg)' }, { opacity: 1, transform: 'none' }], { duration: 353, easing: EASE });
@@ -922,12 +1044,20 @@ function pulseBurst() {
 
 /* ================= burst splitting ================= */
 const splitState = [0, 0, 0, 0, 0];
-async function ensureSplit(i) {
-  if (splitState[i] === 2 || splitState[i] === 3 || splitState[i] === 1) return;
+const splitJobs = [null, null, null, null, null];
+function ensureSplit(i) {
+  if (splitState[i] === 2) return Promise.resolve(true);
+  if (splitState[i] === 3) return Promise.resolve(false);
+  if (splitJobs[i]) return splitJobs[i];
   splitState[i] = 1;
-  const ok = await splitBurst(i);
-  splitState[i] = ok ? 2 : 3;
-  if (ok && i === current) flyPieces(i);
+  splitJobs[i] = splitBurst(i).then(ok => {
+    splitState[i] = ok ? 2 : 3;
+    return ok;
+  }).catch(() => {
+    splitState[i] = 3;
+    return false;
+  });
+  return splitJobs[i];
 }
 async function splitBurst(i) {
   const b = bursts[i], img = b.querySelector('.burst-img');
@@ -1092,6 +1222,7 @@ function requestStep(dir) {
 function stacked() { return window.matchMedia('(max-width: 819px), (orientation: portrait)').matches; }
 window.addEventListener('wheel', e => {
   if (dialog.open || e.ctrlKey) return;
+  if (window.scrollY > 0 || !(e.target instanceof Element) || !frameEl.contains(e.target)) return;
   if (stacked() && document.documentElement.scrollHeight - window.innerHeight > 60) return;
   e.preventDefault();
   const mode = e.deltaMode;
@@ -1248,7 +1379,7 @@ function flavourRow(i, act, extra) {
   return '<button class="flav-row" type="button" data-act="' + act + '" data-i="' + i + '" ' + (extra || '') + ' aria-pressed="' + (i === current) + '">' +
     '<span class="foil f' + i + ' flav-pack" aria-hidden="true"></span>' +
     '<span class="flav-meta"><strong>' + f.name + '</strong><span>' + f.form + '</span></span>' +
-    '<span class="flav-price">' + money(f.price) + '</span>' +
+    '<span class="flav-price">Read</span>' +
     (i === current ? '<svg class="ic check" aria-hidden="true"><use href="#i-check"/></svg>' : '') +
     (f.soldOut ? '<span class="tag">Sold out</span>' : '') + '</button>';
 }
@@ -1281,28 +1412,53 @@ const SHEETS = {
   menu() {
     return { title: 'Menu', body:
       '<div class="menu-list">' +
-      '<button class="menu-row" type="button" data-act="menu-flavours">Medicines <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
-      '<button class="menu-row" type="button" data-act="menu-story">Our story <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
-      '<button class="menu-row" type="button" data-act="menu-delivery">Delivery <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
-      '<button class="menu-row" type="button" data-act="menu-box">My box <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
+      '<button class="menu-row" type="button" data-act="menu-flavours">Medicine guide <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
+      '<button class="menu-row" type="button" data-act="menu-story">About the store <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
+      '<button class="menu-row" type="button" data-act="menu-safe">Safe use <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
+      '<button class="menu-row" type="button" data-act="menu-delivery">Visit &amp; delivery <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
       '</div>' };
   },
   flavours() {
-    return { title: 'Medicines', body:
-      '<p class="lead">Everyday medicines. Clear labels. A little care.</p>' +
+    return { title: 'Medicine guide', body:
+      '<p class="lead">Clear medicine information, to help you ask better questions.</p>' +
+      '<p class="sheet-sub">These examples introduce common categories—not treatment recommendations or a live stock list. Check each product’s active ingredient, strength, directions, expiry date and warnings; suitability depends on the product and the person.</p>' +
       '<div class="flav-list">' + FLAVOURS.map((f, i) => flavourRow(i, 'flavour-row')).join('') + '</div>' +
-      '<p class="footnote">Choose a 6, 12 or 18-pack medicine box. Sample listings are for preview only; check the product pack and ask a pharmacist if unsure.</p>' };
+      '<p class="footnote">Read the product leaflet and ask a qualified pharmacist or prescriber for advice about your health or a specific medicine.</p>' +
+      '<button class="btn-dark" type="button" data-act="safe-open">Review safe-use basics <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>' };
   },
   story() {
-    return { title: 'Our story', body:
+    return { title: 'About the store', body:
       '<div class="story-card"><span class="story-word">SHIVA</span>' +
       '<div class="story-packs"><span class="foil f0"></span><span class="foil f1"></span><span class="foil f2"></span></div></div>' +
-      '<div class="story-body"><h3>One pharmacist. One counter.</h3>' +
-      '<p>Shiva opened this counter with one shelf, a kettle and a stubborn belief: good medicine should be easy to reach, easy to understand, and always within walking distance.</p>' +
-      '<p>Every medicine pack is presented with clear information and a little care. This local design preview uses sample product details; always read the actual label and ask a pharmacist if unsure.</p>' +
-      '<p>Order by 2 pm and the morning van is at your door. That is the whole promise: the right medicine, at the right time, with a smile.</p>' +
-      '<p class="sig">Shiva</p>' +
-      '<button class="btn-dark" type="button" data-act="meet-flavours">Meet the medicines</button></div>' };
+      '<div class="story-body"><h3>Clear information, with care.</h3>' +
+      '<p>SHIVA MEDICAL STORE is presented here as a place for everyday medicine information and thoughtful questions. This page is designed to make common topics easier to understand, not to diagnose or recommend treatment.</p>' +
+      '<p>The medicine names and pictures are illustrative examples; they may not match the products currently stocked. Always check the exact pack, ingredients, strength and leaflet.</p>' +
+      '<p>Medical stores help people access medicines and product information. A pharmacist can clarify labels, directions, storage and questions about interactions or prescription requirements. This website cannot assess your health or replace personal advice from a qualified professional.</p>' +
+      '<p>Verified address, phone number, opening hours, stock and service details were not provided for this website. Please confirm those details with SHIVA MEDICAL STORE before planning a visit.</p>' +
+      '<div class="info-faq"><h3>Licences &amp; certificates</h3>' +
+      '<p>No verified retail medicine-sale licence, pharmacist-registration details or certificates were provided for this website. We make no claim of certification or accreditation based on this page.</p>' +
+      '<details><summary>What store credentials should I check?</summary><p>Ask for current licence details and the credentials of the responsible registered pharmacist, where applicable. Check that the holder and premises match, note the issuing authority, scope and validity dates, and verify them with the relevant medicines regulator or professional register. Requirements vary by location.</p></details>' +
+      '<details><summary>What should I check on a medicine pack?</summary><p>Check the product and active-ingredient names, strength, directions, batch or lot number, expiry date, manufacturer details and storage instructions. Keep the medicine in its original packaging. If a pack is open, damaged or unclear, ask a pharmacist before using it.</p></details>' +
+      '<details><summary>Does this website show live stock or take orders?</summary><p>No. Pack pictures are illustrative and there is no live stock list, ordering, checkout or payment service. No verified contact details are shown; confirm the current address and opening hours directly before visiting.</p></details>' +
+      '</div>' +
+      '<p class="sig">SHIVA MEDICAL STORE</p>' +
+      '<button class="btn-dark" type="button" data-act="meet-flavours">Open the medicine guide</button></div>' };
+  },
+  safeUse() {
+    return { title: 'Safe use', body:
+      '<p class="lead">Four habits for safer medicine use.</p>' +
+      '<div class="safe-list">' +
+      '<article class="safe-card"><span class="safe-number">01</span><div class="safe-copy"><strong>Read the full label</strong><p>Check the exact product, active ingredient, strength, expiry date and who it is suitable for.</p></div></article>' +
+      '<article class="safe-card"><span class="safe-number">02</span><div class="safe-copy"><strong>Follow the directions</strong><p>Use a medicine only as directed on its pack or prescription. Do not share prescription medicines or change a prescribed treatment without advice.</p></div></article>' +
+      '<article class="safe-card"><span class="safe-number">03</span><div class="safe-copy"><strong>Check before combining</strong><p>Tell a pharmacist or prescriber about medicines, supplements, allergies and relevant health conditions.</p></div></article>' +
+      '<article class="safe-card"><span class="safe-number">04</span><div class="safe-copy"><strong>Store it safely</strong><p>Follow the pack storage instructions, keep medicines away from children and ask a pharmacist how to dispose of unused or expired products.</p></div></article>' +
+      '</div>' +
+      '<div class="alert"><strong>Need urgent help?</strong> Severe symptoms, difficulty breathing or a suspected serious reaction need prompt medical attention. Contact local emergency services if there is immediate danger.</div>' +
+      '<div class="info-faq"><h3>Quick answers</h3>' +
+      '<details><summary>Can this site tell me which medicine to take?</summary><p>No. This general information cannot assess your symptoms, medical history or other medicines. Ask a qualified pharmacist, doctor or prescriber for personal guidance.</p></details>' +
+      '<details><summary>Can I order medicine or check stock here?</summary><p>No. This website is informational only and does not accept orders or payments. Confirm current availability and service details directly with the store.</p></details>' +
+      '<details><summary>What if I miss a dose?</summary><p>Check the patient leaflet or contact your pharmacist or prescriber for advice about that specific medicine. Do not take an extra dose unless its instructions or a qualified professional tells you to.</p></details>' +
+      '</div>' };
   },
   ingredients(p) {
     const f = FLAVOURS[p.id];
@@ -1310,7 +1466,7 @@ const SHEETS = {
       '<div class="ing-head"><span class="foil f' + p.id + '" aria-hidden="true"></span><div><h3>' + f.name + '</h3><p>' + f.form + ' · ' + f.pack + '</p></div></div>' +
       '<p class="ing-text">' + f.ing + '</p>' +
       '<p class="allergen-line">' + allergenText(f) + '</p>' +
-      '<p class="footnote">Sample information only. Check the current pack and ask a pharmacist if unsure.</p>' +
+      '<p class="footnote">General information only. Formulations vary by manufacturer; use the current pack and leaflet as the source of product-specific details. Ask a pharmacist if anything is unclear.</p>' +
       (f.soldOut ? '<div class="alt-card"><span class="foil f' + f.altId + '" aria-hidden="true"></span><span class="alt-meta"><strong>' + f.name + ' is sold out</strong><span>Ask a pharmacist about a suitable alternative.</span></span><button class="btn-dark" type="button" data-act="open-soldout" data-id="' + p.id + '">See options</button></div>' : '') };
   },
   boxIngredients() {
@@ -1392,27 +1548,16 @@ const SHEETS = {
         '<p style="margin-top:14px"><button class="link-btn" type="button" data-act="alt-view">View ' + a.name + '</button></p>',
       foot: { left: '', action: { label: 'Swap it in', act: 'alt-swap' } } };
   },
-  delivery(p) {
-    const days = deliveryDays();
-    const closed = box.day === 0 && box.stop === 0 && morningClosed();
-    const dayBtns = days.map((d, i) =>
-      '<button class="choice-btn" type="button" data-act="day" data-d="' + i + '" aria-pressed="' + (box.day === i) + '"><strong>' + fmtDay(d, i) + '</strong><span>Local noon</span></button>').join('');
-    const winBtns = WINDOWS.map((w, i) => {
-      const isClosed = i === 0 && box.day === 0 && morningClosed();
-      return '<button class="choice-btn' + (isClosed ? ' closed' : '') + '" type="button" data-act="stop" data-s="' + i + '" aria-pressed="' + (box.stop === i) + '"><strong>' + w.name + '</strong><span>' + w.time + ' · ' + money(w.price) + (isClosed ? ' · Closed' : '') + '</span></button>';
-    }).join('');
-    const recBtns = RECIPIENTS.map((r, i) =>
-      '<button class="choice-btn" type="button" data-act="recipient" data-r="' + i + '" aria-pressed="' + (box.route === i) + '"><strong>' + r.name + '</strong><span>' + r.addr + '</span></button>').join('');
-    const actionLabel = closed ? 'Use tomorrow evening' : (p.mode === 'nav' ? 'Save delivery ✓' : 'Gift note →');
-    return { title: 'Delivery', progress: '02 / 04',
-      body: '<h3>Fresh to the doorstep.</h3>' +
-        '<div class="choice-row" role="group" aria-label="Delivery day">' + dayBtns + '</div>' +
-        '<p class="cutoff">Order by 2 pm and tomorrow\'s morning van is yours.</p>' +
-        (closed ? '<p class="alert">That window has closed — the evening courier is selected instead.</p>' : '') +
-        '<div class="choice-row" role="group" aria-label="Delivery window">' + winBtns + '</div>' +
-        '<h4>Who\'s it for?</h4>' +
-        '<div class="choice-col" role="group" aria-label="Recipient">' + recBtns + '</div>',
-      foot: { left: 'Delivery ' + money(deliveryPrice()), action: { label: actionLabel, act: 'delivery-action' } } };
+  delivery() {
+    return { title: 'Visit & delivery',
+      body: '<h3>Confirm the latest details before you travel.</h3>' +
+        '<p class="sheet-sub">The website does not have verified store contact details, address, opening hours, stock information or delivery terms. Please confirm these directly with SHIVA MEDICAL STORE.</p>' +
+        '<div class="choice-col">' +
+        '<div class="choice-btn info-static"><strong>Before you visit</strong><span>Check the current address and opening hours. Note the exact medicine name and strength, and bring a valid prescription when one is required.</span></div>' +
+        '<div class="choice-btn info-static"><strong>Ask about delivery</strong><span>Confirm whether delivery is available in your area, which items are eligible, and the current fees, timing and handling requirements.</span></div>' +
+        '<div class="choice-btn info-static"><strong>Check availability</strong><span>Illustrations on this page are not live stock information. Ask about the exact product and share relevant allergies or other medicines with a pharmacist.</span></div>' +
+        '</div>' +
+        '<p class="footnote">This informational website does not accept orders, payments or provide delivery tracking.</p>' };
   },
   gift() {
     const names = ['For you!', 'Happy birthday', 'Thank you!'];
@@ -1526,20 +1671,22 @@ document.addEventListener('click', e => {
     case 'qty-dec': qty = Math.max(1, qty - 1); renderTools(); break;
     case 'qty-inc': qty = Math.min(18, qty + 1); renderTools(); break;
     case 'add': addToBox(); break;
-    case 'try-alt': openDrawer('soldout', { id: current }, btn); break;
-    case 'swap-open': openDrawer('box', {}, btn); break;
+    case 'try-alt': openDrawer('safeUse', {}, btn); break;
+    case 'swap-open': openDrawer('safeUse', {}, btn); break;
+    case 'safe-open': openDrawer('safeUse', {}, btn); break;
     case 'ing-link': openDrawer('ingredients', { id: current }, btn); break;
-    case 'open-box': openDrawer('box', {}, btn); break;
+    case 'open-box': openDrawer('safeUse', {}, btn); break;
     case 'open-menu': openDrawer('menu', {}, btn); break;
     case 'nav-flavours': openDrawer('flavours', {}, btn); break;
     case 'nav-story': openDrawer('story', {}, btn); break;
-    case 'nav-delivery': openDrawer('delivery', { mode: 'nav' }, btn); break;
+    case 'nav-delivery': openDrawer('delivery', {}, btn); break;
     case 'back': popSheet(); break;
     case 'close-drawer': closeDrawer(); break;
     case 'menu-flavours': pushSheet('flavours'); break;
     case 'menu-story': pushSheet('story'); break;
-    case 'menu-delivery': pushSheet('delivery', { mode: 'nav' }); break;
-    case 'menu-box': pushSheet('box'); break;
+    case 'menu-safe': pushSheet('safeUse'); break;
+    case 'menu-delivery': pushSheet('delivery'); break;
+    case 'menu-box': pushSheet('safeUse'); break;
     case 'flavour-row': closeDrawer(); goTo(+d.i); break;
     case 'meet-flavours': pushSheet('flavours'); break;
     case 'open-soldout': pushSheet('soldout', { id: +d.id }); break;
@@ -1643,7 +1790,7 @@ document.addEventListener('click', e => {
       if (l) announce(l + ' undone');
       break;
     }
-    case 'toast-view': hideToast(); openDrawer('box', {}, btn); break;
+    case 'toast-view': hideToast(); openDrawer('safeUse', {}, btn); break;
     case 'toast-close': hideToast(); break;
   }
 });
@@ -1653,14 +1800,23 @@ setInterval(() => { if (dialog.open && stack.length && stack[stack.length - 1].i
 window.addEventListener('focus', () => { if (dialog.open && stack.length && stack[stack.length - 1].id === 'delivery') rerender(); });
 
 /* ================= init ================= */
+$('#themeToggle').addEventListener('click', () => {
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', false);
 renderTools();
 updateBubble(false);
 renderLineupBadges();
-ensureSplit(0).then(() => flyPieces(0));
+const initialLoadStarted = performance.now(), initialLoaderToken = loaderToken;
+ensureSplit(0).then(ok => {
+  if (ok) flyPieces(0);
+  finishLoadingScreen(initialLoaderToken, initialLoadStarted, 520);
+});
 setTimeout(() => ensureSplit(1), 1300);
 setTimeout(() => ensureSplit(2), 2100);
 setTimeout(() => ensureSplit(3), 2900);
 setTimeout(() => ensureSplit(4), 3700);
 </script>
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
